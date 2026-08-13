@@ -485,3 +485,101 @@ a {
     transition: none !important;
   }
 }
+
+body.is-locked {
+  overflow: hidden;
+}
+
+body.is-locked > :not(#gate) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(80% 60% at 50% 20%, rgba(226, 184, 106, 0.28), transparent 55%),
+    linear-gradient(160deg, #1a342c 0%, #2f4f44 45%, #4f6f5f 100%);
+}
+
+.gate-card {
+  width: min(100%, 24rem);
+  padding: 2rem 1.6rem 1.75rem;
+  border: 1px solid rgba(243, 234, 214, 0.22);
+  background: rgba(20, 48, 40, 0.42);
+  backdrop-filter: blur(10px);
+  color: var(--cream-glow);
+}
+
+.gate-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber-soft);
+}
+
+.gate-card h2 {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.gate-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 214, 0.75);
+}
+
+#gate-password {
+  width: 100%;
+  margin-bottom: 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(243, 234, 214, 0.28);
+  border-radius: 0;
+  background: rgba(10, 22, 18, 0.35);
+  color: var(--cream-glow);
+  font: inherit;
+  font-size: 1rem;
+}
+
+#gate-password:focus {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 2px;
+}
+
+.gate-error {
+  margin: 0 0 0.85rem;
+  color: #f0c9a0;
+  font-size: 0.92rem;
+}
+
+.gate-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(226, 184, 106, 0.55);
+  background: rgba(201, 146, 42, 0.28);
+  color: var(--cream-glow);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.gate-btn:hover,
+.gate-btn:focus-visible {
+  background: rgba(201, 146, 42, 0.42);
+  outline: none;
+}
